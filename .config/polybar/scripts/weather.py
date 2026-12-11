@@ -13,10 +13,22 @@
 # LANG included thanks to krive001 on discord
 
 
+import os
+import sys
+
 import requests
 
 CITY = "2077347"
-API_KEY = "756edce7e9d4c385ef9499a53492678c"
+# Set your own key: export OPENWEATHER_API_KEY=... (e.g. in ~/.profile)
+# or put it on one line in ~/.config/polybar/scripts/weather.key
+API_KEY = os.environ.get("OPENWEATHER_API_KEY", "")
+_KEYFILE = os.path.expanduser("~/.config/polybar/scripts/weather.key")
+if not API_KEY and os.path.exists(_KEYFILE):
+    with open(_KEYFILE) as _f:
+        API_KEY = _f.read().strip()
+if not API_KEY:
+    print("Weather: no API key")
+    sys.exit(0)
 UNITS = "Metric"
 UNIT_KEY = "C"
 #UNIT_KEY = "F"
@@ -24,7 +36,7 @@ LANG = "en"
 #LANG = "nl"
 #LANG = "hu"
 
-REQ = requests.get("http://api.openweathermap.org/data/2.5/weather?id={}&lang={}&appid={}&units={}".format(CITY, LANG,  API_KEY, UNITS))
+REQ = requests.get("https://api.openweathermap.org/data/2.5/weather?id={}&lang={}&appid={}&units={}".format(CITY, LANG,  API_KEY, UNITS))
 try:
     # HTTP CODE = OK
     if REQ.status_code == 200:

@@ -1226,10 +1226,9 @@ label =  %output:0:150:%
 
 [module/volume]
 ;https://github.com/jaagr/polybar/wiki/Module:-volume
-type = internal/alsa
+type = internal/pulseaudio
 format-volume = "<label-volume>  <bar-volume>"
 format-volume-underline = ${colors.foreground-alt}
-master-mixer = Master
 label-volume = " "
 label-volume-foreground = ${colors.foreground}
 
