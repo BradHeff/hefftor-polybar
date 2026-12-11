@@ -1,7 +1,7 @@
 #!/bin/sh
 
 # Shows whether the picom compositor is running (compton was renamed to picom)
-icon=""
+icon=""
 
 if pgrep -x "picom" > /dev/null
 then
