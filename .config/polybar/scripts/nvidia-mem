@@ -1,0 +1,6 @@
+#!/bin/bash
+
+outs=$(nvidia-smi --query-gpu utilization.memory | tail -1)
+outNew=$(echo "$outs" | tr -d '[:space:]')
+echo " $outNew"
+
